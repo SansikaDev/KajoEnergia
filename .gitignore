@@ -1,0 +1,11 @@
+node_modules/
+web/node_modules/
+web/.next/
+web/out/
+.env
+.env.local
+web/.env
+web/.env.local
+.DS_Store
+*.log
+.vercel
