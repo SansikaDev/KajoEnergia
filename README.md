@@ -17,6 +17,18 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Deploy on Vercel
+
+Use this repo: **[SansikaDev/KajoEnergia](https://github.com/SansikaDev/KajoEnergia)** (Next.js app).  
+Do **not** deploy `gaik-toolkit` — that is a Python monorepo and will fail with `PYTHON_ENTRYPOINT_NOT_FOUND`.
+
+1. Vercel → Add New Project → import **KajoEnergia**
+2. **Root Directory:** `web`
+3. Framework Preset: **Next.js** (auto)
+4. Deploy
+
+Reference data for production is bundled under `web/data/` (`01_reference`, `02_support_emails`).
+
 ```bash
 # Ground-truth tests (no server required)
 npm test

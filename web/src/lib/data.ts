@@ -1,8 +1,28 @@
-import { readdirSync, readFileSync } from "fs";
+import { existsSync, readdirSync, readFileSync } from "fs";
 import path from "path";
 import type { Customer, RoutingCategory } from "./types";
 
-const ROOT = path.join(process.cwd(), "..");
+/**
+ * Resolve hackathon data root.
+ * - Local monorepo: ../01_reference next to /web
+ * - Vercel (Root Directory = web): ./data bundled with the app
+ */
+function resolveDataRoot(): string {
+  const candidates = [
+    path.join(process.cwd(), "data"),
+    path.join(process.cwd(), ".."),
+    path.join(__dirname, "..", "..", "..", "data"),
+    path.join(__dirname, "..", "..", "..", ".."),
+  ];
+  for (const root of candidates) {
+    if (existsSync(path.join(root, "01_reference", "routing_list.csv"))) {
+      return root;
+    }
+  }
+  return path.join(process.cwd(), "data");
+}
+
+const ROOT = resolveDataRoot();
 
 function parseCsv(content: string): string[][] {
   const rows: string[][] = [];
